@@ -1,0 +1,317 @@
+@font-face {
+	font-family: 'Futura LT W02 Book';
+	src: url('/font/futura-pt-w02-book.woff2') format('woff2'),
+	     url('/font/futura-pt-w02-book.woff') format('woff'),
+	     url('/font/futura-pt-w02-book.ttf') format('truetype'),
+	     url('/font/futura-pt-w02-book.otf') format('opentype'),
+	     url('/font/futura-pt-w02-book.eot') format('embedded-opentype'),
+	     url('/font/futura-pt-w02-book.svg#futura-pt-w02-book') format('svg');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--wm-life-primary: #19468D;
+	--wm-life-primary-dark: #15376d;
+	--wm-life-muted: #6b7280;
+	--wm-life-border: #e3e7f4;
+	--wm-life-card-bg: #ffffff;
+	--wm-life-radius: 0.3rem;
+	--wm-life-shadow: 0 12px 30px rgba(25, 70, 141, 0.12);
+}
+
+.wm-life-archive {
+	margin: 24px 0 48px;
+	font-family: 'Futura LT W02 Book', 'Futura PT', 'Futura', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color: #0f172a;
+}
+
+.wm-life-archive * {
+	font-family: 'Futura LT W02 Book', 'Futura PT', 'Futura', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	box-sizing: border-box;
+}
+
+.wm-life-year {
+	margin-bottom: 28px;
+}
+
+.wm-life-year-head {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 16px;
+	padding: 12px 14px;
+	background: #f5f7fb;
+	border: 1px solid var(--wm-life-border);
+	border-radius: var(--wm-life-radius);
+}
+
+.wm-life-year-bar {
+	width: 4px;
+	height: 36px;
+	background: linear-gradient(180deg, var(--wm-life-primary), var(--wm-life-primary-dark));
+	border-radius: var(--wm-life-radius);
+}
+
+.wm-life-year-texts {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.wm-life-year-label {
+	margin: 0;
+	color: var(--wm-life-muted);
+	font-size: 12px;
+	letter-spacing: 0.4px;
+	text-transform: uppercase;
+}
+
+.wm-life-year-title {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--wm-life-primary);
+}
+
+.wm-life-year-pill {
+	background: rgba(25, 70, 141, 0.1);
+	color: var(--wm-life-primary);
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.wm-life-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.wm-life-card {
+	background: var(--wm-life-card-bg);
+	border: 1px solid var(--wm-life-border);
+	border-radius: var(--wm-life-radius);
+	box-shadow: 0 10px 20px rgba(15, 23, 42, 0.04);
+	overflow: hidden;
+	transition: transform 120ms ease, box-shadow 120ms ease;
+	cursor: pointer;
+}
+
+.wm-life-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--wm-life-shadow);
+}
+
+.wm-life-card-disabled {
+	opacity: 0.85;
+	cursor: not-allowed;
+}
+
+.wm-life-card-disabled .wm-life-open {
+	background: #9ca3af;
+	box-shadow: none;
+}
+
+.wm-life-cover {
+	position: relative;
+	padding-top: 68%;
+	background: #f5f7fb;
+	overflow: hidden;
+}
+
+.wm-life-cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	filter: saturate(1.05);
+	transform: scale(1.02);
+	transition: transform 180ms ease;
+}
+
+.wm-life-card:hover .wm-life-cover::after {
+	transform: scale(1.05);
+}
+
+.wm-life-cover.has-image::after {
+	background-image: var(--wm-life-cover-url);
+}
+
+.wm-life-cover-badge {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	padding: 6px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	backdrop-filter: blur(2px);
+}
+
+.wm-life-open {
+	position: absolute;
+	bottom: 10px;
+	right: 10px;
+	background: linear-gradient(135deg, var(--wm-life-primary), var(--wm-life-primary-dark));
+	color: #fff;
+	padding: 8px 12px;
+	border-radius: var(--wm-life-radius);
+	font-size: 13px;
+	font-weight: 700;
+	box-shadow: 0 10px 20px rgba(25, 70, 141, 0.25);
+	transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.wm-life-card:hover .wm-life-open {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 30px rgba(25, 70, 141, 0.32);
+}
+
+.wm-life-meta {
+	padding: 14px 14px 16px;
+	border-top: 1px solid var(--wm-life-border);
+}
+
+.wm-life-card-title {
+	margin: 0 0 4px;
+	font-size: 16px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.wm-life-card-year {
+	margin: 0;
+	color: var(--wm-life-muted);
+	font-size: 13px;
+}
+
+.wm-life-card-warning {
+	color: #b91c1c;
+	font-weight: 600;
+}
+
+.wm-life-empty {
+	padding: 18px;
+	background: #f8fafc;
+	border: 1px dashed var(--wm-life-border);
+	border-radius: var(--wm-life-radius);
+	color: var(--wm-life-muted);
+	text-align: center;
+}
+
+.wm-life-modal {
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.68);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	z-index: 9999;
+	backdrop-filter: blur(2px);
+}
+
+.wm-life-modal.is-open {
+	display: flex;
+}
+
+.wm-life-modal-inner {
+	background: #0b1220;
+	width: min(1200px, 96vw);
+	min-height: 60vh;
+	border-radius: var(--wm-life-radius);
+	padding: 16px;
+	position: relative;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.wm-life-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	border: none;
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background 120ms ease, transform 120ms ease;
+}
+
+.wm-life-close:hover {
+	background: rgba(255, 255, 255, 0.24);
+	transform: translateY(-1px);
+}
+
+.wm-life-viewer {
+	height: var(--wm-life-viewer-height, 720px);
+	min-height: 60vh;
+	background: #0b1220;
+	overflow: hidden;
+	border-radius: var(--wm-life-radius);
+}
+
+.wm-life-fallback {
+	display: none;
+	height: 100%;
+}
+
+.wm-life-fallback.show {
+	display: block;
+}
+
+.wm-life-fallback iframe {
+	border: 0;
+	width: 100%;
+	height: 100%;
+	background: #0b1220;
+}
+
+.wm-life-embed-block {
+	margin: 16px 0;
+}
+
+.wm-life-fallback-inline {
+	background: #0b1220;
+	border-radius: var(--wm-life-radius);
+	overflow: hidden;
+}
+
+.wm-life-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(25, 70, 141, 0.08);
+	color: var(--wm-life-primary);
+	border-radius: 999px;
+	padding: 6px 12px;
+	font-weight: 600;
+	font-size: 12px;
+}
+
+@media (max-width: 768px) {
+	.wm-life-archive {
+		padding-left: 1em;
+		padding-right: 1em;
+	}
+
+	.wm-life-year-title {
+		font-size: 20px;
+	}
+
+	.wm-life-modal {
+		padding: 12px;
+	}
+}
+
